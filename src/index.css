@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: black;
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.flip-clock-digit-container {
+  position: relative;
+  perspective: 1000px;
+  display: flex;
+  flex-direction: column;
+  width: clamp(60px, 12vw, 150px);
+  height: clamp(90px, 18vw, 225px);
+  border-radius: clamp(4px, 0.8vw, 12px);
+}
+
+.flip-card-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  color: white;
+  font-weight: bold;
+  user-select: none;
+  height: 50%;
+}
+
+.text-content {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(80px, 16vw, 200px);
+  line-height: 1;
+  /* Shift text slightly up so the visual center of numbers aligns with the physical center of the card */
+  transform: translateY(-4%);
+}
+
+.flip-card-top {
+  top: 0;
+  transform-origin: bottom;
+  border-top-left-radius: clamp(4px, 0.8vw, 12px);
+  border-top-right-radius: clamp(4px, 0.8vw, 12px);
+}
+
+.flip-card-top .text-content {
+  top: 0;
+}
+
+.flip-card-bottom {
+  bottom: 0;
+  transform-origin: top;
+  border-bottom-left-radius: clamp(4px, 0.8vw, 12px);
+  border-bottom-right-radius: clamp(4px, 0.8vw, 12px);
+}
+
+.flip-card-bottom .text-content {
+  bottom: 0;
+}
+
+.flip-divider {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  z-index: 20;
+  background-color: black;
+  top: 50%;
+  height: clamp(1px, 0.2vw, 2px);
+  transform: translateY(-50%);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes flipTop {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flipBottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.animate-flip-top {
+  animation: flipTop 300ms ease-in forwards;
+}
+
+.animate-flip-bottom {
+  animation: flipBottom 300ms ease-out 300ms forwards;
+}
+
+/* Card Styles */
+.style-solid {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  background-color: #1a1a1a;
+}
+.style-solid .flip-card-half {
+  background-color: #1a1a1a;
+  background: linear-gradient(to bottom, #1e1e1e 0%, #151515 100%);
+}
+
+.style-translucent {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  background-color: rgba(26, 26, 26, var(--card-opacity, 0.4));
+}
+.style-translucent .flip-card-half {
+  background-color: rgba(26, 26, 26, var(--card-opacity, 0.4));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.style-translucent .flip-divider {
+  background-color: rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
